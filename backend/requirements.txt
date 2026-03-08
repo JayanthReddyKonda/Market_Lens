@@ -1,0 +1,37 @@
+# MarketLens Backend Dependencies
+# ================================
+# Core Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.25
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Market Data
+yfinance>=0.2.35
+pandas>=2.1.0
+numpy>=1.26.0
+
+# NLP Pipeline (uses regex extraction - no external NLP library needed)
+google-genai>=0.3.0
+
+# Web Scraping
+beautifulsoup4>=4.12.0
+httpx[http2]>=0.26.0
+brotli>=1.1.0
+aiohttp>=3.9.0
+feedparser>=6.0.0
+
+# WebSocket
+websockets>=12.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Development
+pytest>=7.4.0
+pytest-asyncio>=0.23.0

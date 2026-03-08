@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}
+
+/* Terminal-style selection */
+::selection {
+    background: rgba(59, 130, 246, 0.4);
+    color: white;
+}
+
+/* Chart styles */
+.chart-container {
+    position: relative;
+}
+
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* D3 chart specific styles */
+.candle-body {
+    stroke-width: 1;
+}
+
+.candle-wick {
+    stroke-width: 1;
+}
+
+.event-marker {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.event-marker:hover {
+    filter: brightness(1.3);
+}
+
+/* Anomaly pulse animation */
+@keyframes anomalyPulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.anomaly-marker {
+    animation: anomalyPulse 2s ease-in-out infinite;
+}
+
+/* Grid lines */
+.grid-line {
+    stroke: #1f2937;
+    stroke-dasharray: 2, 4;
+}
+
+/* Axis styles */
+.axis text {
+    fill: #6b7280;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.axis line,
+.axis path {
+    stroke: #374151;
+}
+
+/* Toast animations */
+.toast-enter {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.toast-exit {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Price change flash */
+.price-up {
+    color: #22c55e;
+}
+
+.price-down {
+    color: #ef4444;
+}
+
+/* Loading shimmer */
+.shimmer {
+    background: linear-gradient(90deg,
+            #1f2937 25%,
+            #374151 50%,
+            #1f2937 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Z-score badge colors */
+.z-score-extreme {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+.z-score-high {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #f59e0b;
+    color: #fcd34d;
+}
+
+.z-score-moderate {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    color: #93c5fd;
+}
